@@ -1,0 +1,54 @@
+<Window x:Class="ChurchProjection.ProjectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Projection"
+        WindowStyle="None"
+        WindowState="Maximized"
+        ResizeMode="NoResize"
+        Background="Black"
+        ShowInTaskbar="False"
+        Topmost="True">
+
+  <Grid>
+    <!-- Blackout overlay on top -->
+    <Rectangle x:Name="BlackOverlay" Fill="Black" Opacity="0" Panel.ZIndex="9999"/>
+
+    <!-- Audience -->
+    <Grid x:Name="AudienceRoot" Visibility="Collapsed">
+      <Image x:Name="BgImage" Stretch="UniformToFill" Opacity="1.0"/>
+      <Viewbox Stretch="Uniform" Margin="60">
+        <TextBlock x:Name="SlideText"
+                   Foreground="White" FontSize="64"
+                   TextWrapping="Wrap" TextAlignment="Center"/>
+      </Viewbox>
+
+      <!-- Lower Third -->
+      <Grid x:Name="LowerThird"
+            VerticalAlignment="Bottom" Margin="60,0,60,40"
+            Visibility="Collapsed">
+        <Border CornerRadius="8" Padding="16" Background="#66000000">
+          <TextBlock x:Name="LTText" Foreground="White" FontSize="42" TextWrapping="Wrap"/>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- Stage -->
+    <Grid x:Name="StageRoot" Visibility="Collapsed" Margin="40" Background="#111">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <StackPanel>
+        <TextBlock Text="LIVE" Foreground="#00FF66" FontSize="24"/>
+        <TextBlock x:Name="StageCurrent" FontSize="48" TextWrapping="Wrap" Foreground="White"/>
+        <Separator Margin="0,20,0,20"/>
+        <TextBlock Text="NEXT" Foreground="#FFD000" FontSize="24"/>
+        <TextBlock x:Name="StageNext" FontSize="36" TextWrapping="Wrap" Foreground="#CCCCCC"/>
+      </StackPanel>
+
+      <TextBlock Grid.Row="1" x:Name="StageTimer" FontSize="72"
+                 HorizontalAlignment="Right" Foreground="#0af"/>
+    </Grid>
+  </Grid>
+</Window>

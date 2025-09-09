@@ -1,0 +1,18 @@
+<Window x:Class="ChurchProjection.SongPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select Song"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner">
+
+  <StackPanel Margin="14" MinWidth="420">
+    <TextBlock Text="Pick a song:" FontWeight="Bold" Margin="0,0,0,8"/>
+    <ListBox x:Name="List" Height="260" DisplayMemberPath="Title"/>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <Button Content="Refresh" Click="Refresh_Click" Margin="0,0,8,0"/>
+      <Button Content="Cancel" Width="90" Click="Cancel_Click" Margin="0,0,8,0"/>
+      <Button Content="Add" Width="90" Click="Ok_Click"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

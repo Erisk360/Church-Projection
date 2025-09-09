@@ -1,0 +1,153 @@
+﻿<Window x:Class="ChurchProjection.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Church Projection"
+        Width="1280" Height="760"
+        WindowStartupLocation="CenterScreen"
+        Background="#1C1F24" Foreground="#E6EAF2">
+
+  <DockPanel Background="#1C1F24">
+
+    <!-- DARK TOP BAR -->
+    <Border DockPanel.Dock="Top" Background="#23272E" BorderBrush="#2C313A"
+            BorderThickness="0,0,0,1" Padding="10,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: File -->
+        <StackPanel Orientation="Horizontal" Grid.Column="0">
+          <Button Content="New"  Click="NewSchedule_Click" Margin="0,0,8,0"/>
+          <Button Content="Open" Click="Open_Click"        Margin="0,0,8,0"/>
+          <Button Content="Save" Click="Save_Click"        Margin="0,0,16,0"/>
+          <Button Content="New Song" Click="NewSong_Click" Margin="0,0,8,0"/>
+          <Button Content="Add Song" Click="AddSong_Click"/>
+        </StackPanel>
+
+        <!-- Center: Outputs -->
+        <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center">
+          <Button Content="Add Output…" Click="AddOutput_Click" Margin="0,0,8,0"/>
+          <Button Content="Close All"   Click="CloseAllOutputs_Click"/>
+        </StackPanel>
+
+        <!-- Right: Control -->
+        <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+          <Button Content="Logo"  Click="Logo_Click"  Margin="0,0,8,0"/>
+          <Button Content="Black" Click="Black_Click" Margin="0,0,8,0"/>
+          <Button Content="Clear" Click="ClearLT_Click" Margin="0,0,8,0"/>
+          <ToggleButton x:Name="LiveToggle" Content="Live" Click="LiveToggle_Click"
+                        Width="70" Height="30" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Status -->
+    <StatusBar DockPanel.Dock="Bottom" Background="#23272E" Foreground="#E6EAF2" BorderBrush="#2C313A">
+      <StatusBarItem HorizontalAlignment="Right">
+        <TextBlock x:Name="StatusOutputs" Text="Unsaved • Outputs: Audience[0], Stage[0]"/>
+      </StatusBarItem>
+    </StatusBar>
+
+    <!-- Workspace -->
+    <Grid Margin="12" Background="#1C1F24">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="360"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="360"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Schedule -->
+      <Border Grid.Column="0" Background="#23272E" BorderBrush="#2C313A"
+              BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,12,0">
+        <DockPanel>
+          <TextBlock Text="Schedule" DockPanel.Dock="Top" Margin="2,0,0,8"
+                     FontWeight="Bold" Foreground="#4DA3FF"/>
+          <ListBox x:Name="Schedule"
+                   Background="#1C1F24"
+                   BorderBrush="#2C313A"
+                   Foreground="#E6EAF2"
+                   DisplayMemberPath="Title"
+                   MouseDoubleClick="Schedule_DoubleClick"/>
+        </DockPanel>
+      </Border>
+
+      <!-- Preview + Controls -->
+      <StackPanel Grid.Column="1" Orientation="Vertical" Margin="0,0,12,0">
+
+        <!-- Preview -->
+        <Border Background="#23272E" BorderBrush="#2C313A"
+                BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,0,12">
+          <DockPanel>
+            <TextBlock Text="Preview" DockPanel.Dock="Top" Margin="2,0,0,8"
+                       FontWeight="Bold" Foreground="#4DA3FF"/>
+            <Border Background="#000" CornerRadius="8" Padding="10" BorderBrush="#2C313A" BorderThickness="1">
+              <Viewbox Stretch="Uniform">
+                <TextBlock x:Name="Preview"
+                           Text="Preview"
+                           FontSize="64"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           KeyDown="Preview_KeyDown"/>
+              </Viewbox>
+            </Border>
+          </DockPanel>
+        </Border>
+
+        <!-- Controls -->
+        <Border Background="#23272E" BorderBrush="#2C313A"
+                BorderThickness="1" CornerRadius="8" Padding="10">
+          <DockPanel LastChildFill="True">
+            <TextBlock Text="Controls" DockPanel.Dock="Top" Margin="2,0,0,8"
+                       FontWeight="Bold" Foreground="#4DA3FF"/>
+
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button Content="Go Live" Click="GoLive_Click" Background="#4DA3FF" Margin="0,0,8,0"/>
+                <Button Content="Prev Slide" Click="PrevSlide_Click" Margin="0,0,8,0"/>
+                <Button Content="Next Slide" Click="NextSlide_Click" Margin="0,0,16,0"/>
+                <CheckBox x:Name="AsLowerThird" Content="Send as Lower Third" VerticalAlignment="Center"/>
+              </StackPanel>
+
+              <Separator/>
+
+              <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="QuickText" Width="500" Text="Welcome! We're glad you're here." Margin="0,0,8,0"/>
+                <Button Content="Send" Click="SendQuick_Click"/>
+              </StackPanel>
+
+              <Separator/>
+
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Countdown (min)" Foreground="#AEB6C2" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TimerMin" Width="60" Text="5" Margin="0,0,8,0"/>
+                <Button Content="Start" Click="TimerStart_Click" Background="#00D084" Margin="0,0,8,0"/>
+                <Button Content="Stop"  Click="TimerStop_Click"/>
+              </StackPanel>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Info -->
+      <Border Grid.Column="2" Background="#23272E" BorderBrush="#2C313A"
+              BorderThickness="1" CornerRadius="8" Padding="10">
+        <DockPanel>
+          <TextBlock Text="Next / Info" DockPanel.Dock="Top" Margin="2,0,0,8"
+                     FontWeight="Bold" Foreground="#4DA3FF"/>
+          <StackPanel>
+            <TextBlock Text="Tip: double-click a schedule item to load it into Preview."
+                       Foreground="#AEB6C2" TextWrapping="Wrap"/>
+            <Separator/>
+            <TextBlock Text="Live armed (auto send):" Foreground="#AEB6C2"/>
+            <TextBlock Text="{Binding ElementName=LiveToggle, Path=IsChecked}" FontWeight="Bold"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>
