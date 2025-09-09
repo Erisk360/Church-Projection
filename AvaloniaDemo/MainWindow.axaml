@@ -5,13 +5,14 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="AvaloniaDemo.MainWindow"
         Title="Church Projection (Avalonia)">
-  <DockPanel>
+  <DockPanel LastChildFill="True">
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="10" Spacing="8">
       <Button Content="New" Click="NewSchedule_Click"/>
       <Button Content="Open" Click="Open_Click"/>
       <Button Content="Save" Click="Save_Click"/>
+      <Button Content="Toggle Theme" Click="ToggleTheme_Click"/>
     </StackPanel>
-    <TextBlock x:Name="Preview" Text="Preview" HorizontalAlignment="Center"
-               VerticalAlignment="Center" FontSize="24"/>
+    <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="10"/>
+    <TextBox x:Name="Editor" Margin="10" AcceptsReturn="True" Watermark="Enter schedule text here..."/>
   </DockPanel>
 </Window>
